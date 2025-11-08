@@ -7,7 +7,40 @@ import {useRootLoaderData} from '~/root';
 export function Footer({menu, shop}) {
   return (
     <footer className="footer">
-      <FooterMenu menu={menu} primaryDomainUrl={shop.primaryDomain.url} />
+      <div className="footer-content">
+        <div className="footer-section">
+          <h3>✨ Tattoo Style</h3>
+          <p>
+            Votre destination pour des tatouages impermanents élégants et tendance.
+            Exprimez votre style sans engagement permanent.
+          </p>
+        </div>
+        
+        <div className="footer-section">
+          <h3>Informations</h3>
+          <NavLink to="/pages/about">À Propos</NavLink>
+          <NavLink to="/pages/contact">Contact</NavLink>
+          <NavLink to="/collections">Collections</NavLink>
+          <NavLink to="/pages/faq">FAQ</NavLink>
+        </div>
+        
+        <div className="footer-section">
+          <h3>Service Client</h3>
+          <NavLink to="/policies/shipping-policy">Livraison</NavLink>
+          <NavLink to="/policies/refund-policy">Retours</NavLink>
+          <NavLink to="/pages/guide">Guide d'Application</NavLink>
+          <NavLink to="/pages/care">Entretien</NavLink>
+        </div>
+        
+        <div className="footer-section">
+          <h3>Légal</h3>
+          <FooterMenu menu={menu} primaryDomainUrl={shop.primaryDomain.url} />
+        </div>
+      </div>
+      
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} Tattoo Style. Tous droits réservés.</p>
+      </div>
     </footer>
   );
 }
@@ -22,7 +55,7 @@ function FooterMenu({menu, primaryDomainUrl}) {
   const {publicStoreDomain} = useRootLoaderData();
 
   return (
-    <nav className="footer-menu" role="navigation">
+    <>
       {(menu || FALLBACK_FOOTER_MENU).items.map((item) => {
         if (!item.url) return null;
         // if the url is internal, we strip the domain
@@ -49,7 +82,7 @@ function FooterMenu({menu, primaryDomainUrl}) {
           </NavLink>
         );
       })}
-    </nav>
+    </>
   );
 }
 
@@ -60,7 +93,7 @@ const FALLBACK_FOOTER_MENU = {
       id: 'gid://shopify/MenuItem/461633060920',
       resourceId: 'gid://shopify/ShopPolicy/23358046264',
       tags: [],
-      title: 'Privacy Policy',
+      title: 'Confidentialité',
       type: 'SHOP_POLICY',
       url: '/policies/privacy-policy',
       items: [],
@@ -69,25 +102,16 @@ const FALLBACK_FOOTER_MENU = {
       id: 'gid://shopify/MenuItem/461633093688',
       resourceId: 'gid://shopify/ShopPolicy/23358013496',
       tags: [],
-      title: 'Refund Policy',
+      title: 'Remboursements',
       type: 'SHOP_POLICY',
       url: '/policies/refund-policy',
-      items: [],
-    },
-    {
-      id: 'gid://shopify/MenuItem/461633126456',
-      resourceId: 'gid://shopify/ShopPolicy/23358111800',
-      tags: [],
-      title: 'Shipping Policy',
-      type: 'SHOP_POLICY',
-      url: '/policies/shipping-policy',
       items: [],
     },
     {
       id: 'gid://shopify/MenuItem/461633159224',
       resourceId: 'gid://shopify/ShopPolicy/23358079032',
       tags: [],
-      title: 'Terms of Service',
+      title: 'Conditions',
       type: 'SHOP_POLICY',
       url: '/policies/terms-of-service',
       items: [],

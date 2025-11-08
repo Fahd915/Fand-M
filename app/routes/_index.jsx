@@ -7,7 +7,10 @@ import {Image, Money} from '@shopify/hydrogen';
  * @type {MetaFunction}
  */
 export const meta = () => {
-  return [{title: 'Hydrogen | Home'}];
+  return [
+    {title: 'Tatouages Impermanents Style | Votre Expression Temporaire'},
+    {name: 'description', content: 'Découvrez notre collection de tatouages impermanents élégants et tendance. Exprimez votre style sans engagement permanent.'}
+  ];
 };
 
 /**
@@ -27,9 +30,73 @@ export default function Homepage() {
   const data = useLoaderData();
   return (
     <div className="home">
+      <HeroSection />
+      <FeaturesSection />
       <FeaturedCollection collection={data.featuredCollection} />
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
+  );
+}
+
+function HeroSection() {
+  return (
+    <section className="hero-section">
+      <div className="hero-content">
+        <h1>Exprimez Votre Style Unique</h1>
+        <p>
+          Découvrez notre collection exclusive de tatouages impermanents. 
+          L'art corporel sans engagement, pour changer de look au gré de vos envies.
+        </p>
+        <Link to="/collections" className="hero-cta">
+          Découvrir la Collection
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function FeaturesSection() {
+  return (
+    <section className="features-section">
+      <h2 className="section-title">Pourquoi Choisir Nos Tatouages ?</h2>
+      <p className="section-subtitle">
+        Des designs uniques, une qualité premium, une application facile
+      </p>
+      <div className="features-grid">
+        <div className="feature-card">
+          <div className="feature-icon">✨</div>
+          <h3>Designs Exclusifs</h3>
+          <p>
+            Des créations originales réalisées par des artistes talentueux. 
+            Chaque design est unique et tendance.
+          </p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">⏱️</div>
+          <h3>Longue Durée</h3>
+          <p>
+            Nos tatouages tiennent jusqu'à 7-14 jours. 
+            Résistants à l'eau et aux frottements quotidiens.
+          </p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">🌿</div>
+          <h3>100% Sûrs</h3>
+          <p>
+            Encres végétales, hypoallergéniques et testées dermatologiquement. 
+            Sans danger pour votre peau.
+          </p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">🎨</div>
+          <h3>Application Facile</h3>
+          <p>
+            Pose en 30 secondes seulement. Instructions simples incluses 
+            avec chaque tatouage.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -42,17 +109,23 @@ function FeaturedCollection({collection}) {
   if (!collection) return null;
   const image = collection?.image;
   return (
-    <Link
-      className="featured-collection"
-      to={`/collections/${collection.handle}`}
-    >
-      {image && (
-        <div className="featured-collection-image">
-          <Image data={image} sizes="100vw" />
-        </div>
-      )}
-      <h1>{collection.title}</h1>
-    </Link>
+    <div style={{maxWidth: '1400px', margin: '0 auto', padding: '0 2rem 4rem'}}>
+      <h2 className="section-title">Collection en Vedette</h2>
+      <p className="section-subtitle">Explorez nos dernières créations</p>
+      <Link
+        className="featured-collection"
+        to={`/collections/${collection.handle}`}
+      >
+        {image && (
+          <div className="featured-collection-image">
+            <Image data={image} sizes="100vw" />
+          </div>
+        )}
+        <h1 style={{position: 'absolute', bottom: '2rem', left: '2rem', color: 'white', textShadow: '2px 2px 8px rgba(0,0,0,0.7)', margin: 0}}>
+          {collection.title}
+        </h1>
+      </Link>
+    </div>
   );
 }
 
@@ -64,8 +137,8 @@ function FeaturedCollection({collection}) {
 function RecommendedProducts({products}) {
   return (
     <div className="recommended-products">
-      <h2>Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
+      <h2>Nos Tatouages Populaires</h2>
+      <Suspense fallback={<div style={{textAlign: 'center', padding: '3rem'}}>Chargement...</div>}>
         <Await resolve={products}>
           {({products}) => (
             <div className="recommended-products-grid">
@@ -90,7 +163,6 @@ function RecommendedProducts({products}) {
           )}
         </Await>
       </Suspense>
-      <br />
     </div>
   );
 }
